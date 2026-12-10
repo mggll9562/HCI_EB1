@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mercado Verde - Plataforma Centrada en el Usuario</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Encabezado común (Identidad visual compartida) -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🌿</span>
+        <div>
+          <h1>Mercado Verde</h1>
+          <p id="header-subtitle" class="subtitle">Inicio — Selecciona un perfil de usuario</p>
+        </div>
+      </div>
+      <div class="ia-global-status" aria-live="polite">
+        <span class="ia-dot"></span>
+        <span id="ia-status-text">Asistente IA: Activo</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- ==================== PANTALLA INICIO ==================== -->
+    <section id="view-inicio" class="screen active" aria-labelledby="title-inicio">
+      <div class="welcome-card">
+        <h2 id="title-inicio">Bienvenido a Mercado Verde</h2>
+        <p>Plataforma diseñada bajo principios de HCI, usabilidad y diseño inclusivo. Selecciona uno de los tres segmentos en la barra inferior o desde aquí para acceder a su interfaz dedicada:</p>
+        <div class="inicio-grid">
+          <button class="btn-primary inicio-btn" data-nav="seg1">
+            <strong>Segmento 1: Compradores Estratégicos</strong>
+            <span>Comparación por precio/temporada, sistema editable y comprobantes.</span>
+          </button>
+          <button class="btn-primary inicio-btn" data-nav="seg2">
+            <strong>Segmento 2: Poco Tiempo Libre</strong>
+            <span>Búsqueda por voz, recetas automáticas con IA y bloc de notas.</span>
+          </button>
+          <button class="btn-primary inicio-btn" data-nav="seg3">
+            <strong>Segmento 3: Poca Experiencia Tecnológica</strong>
+            <span>Confirmación guiada, sistema de pasos con IA y notificaciones/reportes.</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SEGMENTO 1 ==================== -->
+    <section id="view-seg1" class="screen" aria-label="Segmento 1: Comparación, Edición y Comprobantes">
+      <!-- Fila superior: 3 funcionalidades -->
+      <div class="top-row" role="tablist" aria-label="Funcionalidades Segmento 1">
+        <button class="top-tab active" role="tab" aria-selected="true" data-seg="1" data-tab="comparacion">
+          1. Comparación
+        </button>
+        <button class="top-tab" role="tab" aria-selected="false" data-seg="1" data-tab="editable">
+          2. Sistema Editable
+        </button>
+        <button class="top-tab" role="tab" aria-selected="false" data-seg="1" data-tab="comprobantes">
+          3. Comprobantes
+        </button>
+      </div>
+
+      <!-- 2 Cuadros centrales -->
+      <div class="two-boxes" id="seg1-boxes">
+        <!-- Cuadro Izquierdo -->
+        <article class="box" id="seg1-box-left">
+          <h3>Precio</h3>
+          <div class="box-controls">
+            <label for="s1-search">Buscar producto:</label>
+            <input type="text" id="s1-search" placeholder="Ej. Palta, Tomate, Manzana..." />
+            <label for="s1-max-price">Precio máximo (S/):</label>
+            <input type="number" id="s1-max-price" min="1" max="50" value="15" />
+          </div>
+          <ul id="s1-price-list" class="item-list"></ul>
+        </article>
+
+        <!-- Cuadro Derecho -->
+        <article class="box" id="seg1-box-right">
+          <h3>Temporada</h3>
+          <div class="box-controls">
+            <label for="s1-season">Filtrar por temporada:</label>
+            <select id="s1-season">
+              <option value="todas">Todas las temporadas</option>
+              <option value="alta">Temporada Alta (Más económico)</option>
+              <option value="media">Temporada Media</option>
+              <option value="baja">Temporada Baja</option>
+            </select>
+          </div>
+          <div id="s1-season-comparison" class="comparison-output"></div>
+        </article>
+      </div>
+
+      <!-- Mensajes de IA (Segmento 1: Comparación de precio con IA) -->
+      <section class="ia-panel" aria-live="polite">
+        <div class="ia-header">
+          <span class="ia-badge">Simulación IA · Comparación de Precios</span>
+          <button class="btn-link" id="s1-ia-refresh">Generar nueva sugerencia</button>
+        </div>
+        <p id="s1-ia-msg" class="ia-message">
+          🤖 <strong>IA:</strong> La <em>Palta Hass</em> está en temporada alta (S/ 6.50/kg), un 28% más barata que el mes pasado. ¿Deseas priorizar productos de temporada alta en tu comparador?
+        </p>
+        <div class="ia-controls">
+          <button class="btn-accent" id="s1-ia-accept">Aceptar recomendación</button>
+          <button class="btn-secondary" id="s1-ia-reject">Rechazar</button>
+          <button class="btn-outline" id="s1-ia-pause">Pausar IA</button>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== SEGMENTO 2 ==================== -->
+    <section id="view-seg2" class="screen" aria-label="Segmento 2: Personas con poco tiempo libre">
+      <!-- Fila superior: 3 funcionalidades -->
+      <div class="top-row" role="tablist" aria-label="Funcionalidades Segmento 2">
+        <button class="top-tab active" role="tab" aria-selected="true" data-seg="2" data-tab="voz">
+          1. Búsqueda por Voz
+        </button>
+        <button class="top-tab" role="tab" aria-selected="false" data-seg="2" data-tab="recetas">
+          2. Recetas Automáticas
+        </button>
+        <button class="top-tab" role="tab" aria-selected="false" data-seg="2" data-tab="notas">
+          3. Bloc de Notas
+        </button>
+      </div>
+
+      <!-- 2 Cuadros centrales -->
+      <div class="two-boxes" id="seg2-boxes">
+        <!-- Cuadro Izquierdo -->
+        <article class="box" id="seg2-box-left">
+          <h3>Entrada Rápida por Voz</h3>
+          <p class="helper-text">Simula un comando de voz o escribe ingredientes para ahorrar tiempo:</p>
+          <div class="voice-area">
+            <button class="btn-accent" id="s2-voice-btn">🎙️ Iniciar dictado por voz</button>
+            <span id="s2-voice-status" class="status-tag">En espera</span>
+          </div>
+          <label for="s2-voice-input">Transcripción / Búsqueda rápida:</label>
+          <input type="text" id="s2-voice-input" placeholder="Ej. pollo, espinaca, limón..." />
+          <div id="s2-voice-results" class="item-list"></div>
+        </article>
+
+        <!-- Cuadro Derecho -->
+        <article class="box" id="seg2-box-right">
+          <h3>Receta Rápida y Bloc de Notas</h3>
+          <div id="s2-recipe-box" class="recipe-card">
+            <p>Usa la búsqueda por voz o selecciona <strong>Recetas Automáticas</strong> para generar un menú en menos de 15 minutos.</p>
+          </div>
+          <label for="s2-notepad">Bloc de notas rápido:</label>
+          <textarea id="s2-notepad" rows="4" placeholder="Anota tus pendientes del mercado aquí..."></textarea>
+          <button class="btn-accent" id="s2-save-note">Guardar nota</button>
+        </article>
+      </div>
+
+      <!-- Mensajes de IA (Segmento 2: Sistema automático de recetas con IA) -->
+      <section class="ia-panel" aria-live="polite">
+        <div class="ia-header">
+          <span class="ia-badge">Simulación IA · Recetas Automáticas</span>
+          <button class="btn-link" id="s2-ia-next">Otra receta rápida</button>
+        </div>
+        <p id="s2-ia-msg" class="ia-message">
+          🤖 <strong>IA:</strong> Con <em>Espinaca, Pollo y Limón</em> puedes preparar una <strong>Ensalada Tibia en 10 min</strong>. ¿La agrego a tu recetario y bloc de notas?
+        </p>
+        <div class="ia-controls">
+          <button class="btn-accent" id="s2-ia-apply">Aplicar receta</button>
+          <button class="btn-secondary" id="s2-ia-modify">Cambiar ingredientes</button>
+          <button class="btn-outline" id="s2-ia-dismiss">Descartar</button>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== SEGMENTO 3 ==================== -->
+    <section id="view-seg3" class="screen" aria-label="Segmento 3: Personas con poca experiencia tecnológica">
+      <!-- Fila superior: 3 funcionalidades -->
+      <div class="top-row" role="tablist" aria-label="Funcionalidades Segmento 3">
+        <button class="top-tab active" role="tab" aria-selected="true" data-seg="3" data-tab="confirmacion">
+          1. Confirmación
+        </button>
+        <button class="top-tab" role="tab" aria-selected="false" data-seg="3" data-tab="pasos">
+          2. Sistema de Pasos
+        </button>
+        <button class="top-tab" role="tab" aria-selected="false" data-seg="3" data-tab="notificaciones">
+          3. Notificaciones y Reportes
+        </button>
+      </div>
+
+      <!-- 2 Cuadros centrales (Texto más grande y botones claros para diseño inclusivo) -->
+      <div class="two-boxes seg3-accessible" id="seg3-boxes">
+        <!-- Cuadro Izquierdo -->
+        <article class="box" id="seg3-box-left">
+          <h3>Paso Actual y Confirmación</h3>
+          <div id="s3-step-indicator" class="step-banner">Paso 1 de 3: Elegir producto</div>
+          <p id="s3-step-instruction" class="large-text">
+            Selecciona un producto fresco de la lista para añadirlo a tu pedido de forma segura:
+          </p>
+          <select id="s3-product-select" class="large-input" aria-label="Seleccionar producto">
+            <option value="Manzana Roja (1 kg - S/ 5.00)">Manzana Roja (1 kg - S/ 5.00)</option>
+            <option value="Papa Amarilla (1 kg - S/ 4.20)">Papa Amarilla (1 kg - S/ 4.20)</option>
+            <option value="Zanahoria Fresca (1 kg - S/ 3.00)">Zanahoria Fresca (1 kg - S/ 3.00)</option>
+          </select>
+          <div class="step-actions">
+            <button class="btn-secondary" id="s3-prev-step">⬅️ Paso anterior</button>
+            <button class="btn-accent" id="s3-confirm-step">✅ Confirmar y avanzar</button>
+          </div>
+        </article>
+
+        <!-- Cuadro Derecho -->
+        <article class="box" id="seg3-box-right">
+          <h3>Notificaciones y Reportes</h3>
+          <ul id="s3-notifications-list" class="item-list">
+            <li>🔔 Bienvenido. Tu guía paso a paso está lista.</li>
+          </ul>
+          <div class="report-box">
+            <label for="s3-report-input">¿Tuviste algún problema? Envía un reporte:</label>
+            <input type="text" id="s3-report-input" class="large-input" placeholder="Escribe tu consulta o problema..." />
+            <button class="btn-accent" id="s3-send-report">Enviar reporte</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Mensajes de IA (Segmento 3: Sistema de pasos con IA) -->
+      <section class="ia-panel" aria-live="polite">
+        <div class="ia-header">
+          <span class="ia-badge">Simulación IA · Guía por Pasos</span>
+        </div>
+        <p id="s3-ia-msg" class="ia-message large-text">
+          🤖 <strong>IA:</strong> Estás en el Paso 1. Solo elige tu fruta o verdura en el cuadro de la izquierda y presiona el botón amarillo <strong>"Confirmar y avanzar"</strong>. ¿Quieres que te guíe en el siguiente paso?
+        </p>
+        <div class="ia-controls">
+          <button class="btn-accent" id="s3-ia-guide">Sí, guíame</button>
+          <button class="btn-secondary" id="s3-ia-repeat">Repetir explicación</button>
+          <button class="btn-outline" id="s3-ia-manual">Seguir sin ayuda IA</button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- Barra de navegación inferior fija: Inicio + 3 Segmentos -->
+  <nav class="bottom-nav" aria-label="Navegación principal entre segmentos">
+    <button class="nav-btn active" data-nav="inicio">🏠 Inicio</button>
+    <button class="nav-btn" data-nav="seg1">📊 Segmento 1: Comparación</button>
+    <button class="nav-btn" data-nav="seg2">⏱️ Segmento 2: Poco Tiempo</button>
+    <button class="nav-btn" data-nav="seg3">🤝 Segmento 3: Guía Fácil</button>
+  </nav>
+
+  <script src="./app.js"></script>
+</body>
+</html>

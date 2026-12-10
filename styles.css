@@ -1,0 +1,458 @@
+/* =========================================================
+   PALETA 60-30-10
+   60% Blanco: #FFFFFF / #F7FAF7 (fondos y superficies)
+   30% Verde:  #2E7D32 / #E8F5E9 (identidad de mercado/plantas)
+   10% Amarillo: #FBC02D / #F9A825 (botones importantes y confirmaciones)
+   ========================================================= */
+:root {
+  --color-60-bg: #ffffff;
+  --color-60-surface: #f7faf7;
+  --color-30-green: #2e7d32;
+  --color-30-green-dark: #1b5e20;
+  --color-30-green-soft: #e8f5e9;
+  --color-10-yellow: #fbc02d;
+  --color-10-yellow-hover: #f9a825;
+  --text-main: #1f2933;
+  --text-muted: #52606d;
+  --border-color: #c8e6c9;
+  --radius: 10px;
+  --shadow: 0 2px 8px rgba(27, 94, 32, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--color-60-bg);
+  color: var(--text-main);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 80px;
+}
+
+/* Encabezado común (30% Verde) */
+.app-header {
+  background-color: var(--color-30-green);
+  color: #ffffff;
+  padding: 1rem 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-icon {
+  font-size: 1.8rem;
+}
+
+.brand h1 {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  opacity: 0.92;
+}
+
+.ia-global-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.16);
+  padding: 0.35rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+}
+
+.ia-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: var(--color-10-yellow);
+}
+
+/* Contenedor principal (60% Blanco) */
+.app-main {
+  flex: 1;
+  max-width: 1100px;
+  width: 100%;
+  margin: 1.25rem auto;
+  padding: 0 1rem;
+}
+
+.screen {
+  display: none;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.screen.active {
+  display: flex;
+}
+
+/* Pantalla Inicio */
+.welcome-card {
+  background: var(--color-60-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 2rem;
+  text-align: center;
+}
+
+.welcome-card h2 {
+  color: var(--color-30-green-dark);
+  margin-bottom: 0.5rem;
+}
+
+.inicio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.inicio-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  text-align: left;
+  padding: 1.2rem;
+  background: var(--color-60-bg);
+  border: 2px solid var(--color-30-green);
+  border-radius: var(--radius);
+  cursor: pointer;
+  color: var(--text-main);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.inicio-btn:hover,
+.inicio-btn:focus-visible {
+  background-color: var(--color-30-green-soft);
+  transform: translateY(-2px);
+}
+
+/* 1. Fila superior: 3 funcionalidades */
+.top-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.top-tab {
+  background-color: var(--color-30-green-soft);
+  color: var(--color-30-green-dark);
+  border: 2px solid var(--color-30-green);
+  border-radius: var(--radius);
+  padding: 0.9rem 0.75rem;
+  font-size: 0.98rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.top-tab.active,
+.top-tab:hover {
+  background-color: var(--color-30-green);
+  color: #ffffff;
+}
+
+/* 2. Dos cuadros centrales */
+.two-boxes {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.box {
+  background-color: var(--color-60-bg);
+  border: 1.5px solid var(--border-color);
+  border-top: 5px solid var(--color-30-green);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.box h3 {
+  color: var(--color-30-green-dark);
+  font-size: 1.15rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.4rem;
+}
+
+.box-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+input[type="text"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1.5px solid #b0bec5;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  background-color: #ffffff;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 3px solid var(--color-10-yellow);
+  border-color: var(--color-30-green);
+}
+
+.item-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.item-list li {
+  background-color: var(--color-60-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 0.65rem 0.8rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.92rem;
+}
+
+.comparison-output,
+.recipe-card {
+  background-color: var(--color-30-green-soft);
+  border-radius: 8px;
+  padding: 0.9rem;
+  font-size: 0.94rem;
+}
+
+/* Botones (10% Amarillo para acciones importantes/confirmaciones) */
+button {
+  font-family: inherit;
+}
+
+.btn-accent {
+  background-color: var(--color-10-yellow);
+  color: #1a1a1a;
+  border: 2px solid #d49b00;
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.btn-accent:hover {
+  background-color: var(--color-10-yellow-hover);
+}
+
+.btn-secondary {
+  background-color: var(--color-30-green-soft);
+  color: var(--color-30-green-dark);
+  border: 1.5px solid var(--color-30-green);
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.btn-outline {
+  background-color: #ffffff;
+  color: var(--text-muted);
+  border: 1.5px solid #b0bec5;
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.btn-link {
+  background: none;
+  border: none;
+  color: var(--color-30-green-dark);
+  text-decoration: underline;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+/* 3. Sección de Mensajes de IA */
+.ia-panel {
+  background-color: var(--color-60-surface);
+  border: 2px solid var(--color-30-green);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ia-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ia-badge {
+  background-color: var(--color-30-green);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.ia-message {
+  font-size: 0.98rem;
+  color: var(--text-main);
+}
+
+.ia-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+/* Ajustes específicos Segmento 2 */
+.voice-area {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.status-tag {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-30-green-dark);
+  background: var(--color-30-green-soft);
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+}
+
+/* Ajustes accesibles Segmento 3 */
+.seg3-accessible .large-text {
+  font-size: 1.08rem;
+}
+
+.seg3-accessible .large-input {
+  font-size: 1.05rem;
+  padding: 0.75rem;
+}
+
+.step-banner {
+  background-color: var(--color-30-green);
+  color: #ffffff;
+  padding: 0.65rem 0.9rem;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.step-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.report-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+/* 4. Barra de navegación inferior: Inicio + 3 Segmentos */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: var(--color-30-green-dark);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.4rem;
+  padding: 0.6rem 0.75rem;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.15);
+  z-index: 100;
+}
+
+.nav-btn {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  padding: 0.65rem 0.5rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.nav-btn:hover {
+  background-color: rgba(255, 255, 255, 0.22);
+}
+
+.nav-btn.active {
+  background-color: var(--color-10-yellow);
+  color: #1a1a1a;
+  border-color: #ffffff;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .top-row {
+    grid-template-columns: 1fr;
+  }
+  .two-boxes {
+    grid-template-columns: 1fr;
+  }
+  .bottom-nav {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  body {
+    padding-bottom: 120px;
+  }
+}
